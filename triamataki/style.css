@@ -227,3 +227,9 @@ p { margin: 0; }
 .faq summary { font-weight: 500; }
 .thanks h3 { font-weight: 500; }
 .hero-lead { font-weight: 400; }
+
+/* Ενότητες με .wrap και .section: κρατούν τα πλάγια περιθώρια, ώστε να ευθυγραμμίζονται με τις υπόλοιπες */
+.wrap.section { padding-left: 24px; padding-right: 24px; }
+@media (max-width: 820px) { .wrap.section { padding-left: 20px; padding-right: 20px; } }
+/* Το πλαίσιο της εικόνας ακουμπά στη δεξιά άκρη, όπως οι κάρτες από κάτω */
+.hero-photo { justify-content: flex-end; }
