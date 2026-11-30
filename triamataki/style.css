@@ -258,3 +258,4 @@ p { margin: 0; }
 .legal th { background: var(--sand); font-weight: 600; }
 .footer a.policy { color: inherit; }
 .consent a { color: var(--accent); }
+.nav-simple .lang { white-space: nowrap; }
