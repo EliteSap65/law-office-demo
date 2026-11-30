@@ -1,82 +1,66 @@
-/* Γραμματοσειρές: φορτώνουν από το ίδιο το site (όχι από Google) */
+/* Γραμματοσειρά Noto Sans: φορτώνει από το ίδιο το site (όχι από Google) */
 @font-face {
-  font-family: 'Literata';
+  font-family: 'Noto Sans';
   font-style: normal;
   font-display: swap;
-  font-weight: 500;
-  src: url(fonts/literata-greek-500-normal.woff2) format('woff2');
+  font-weight: 300;
+  src: url(fonts/noto-sans-greek-300-normal.woff2) format('woff2');
   unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
 }
 @font-face {
-  font-family: 'Literata';
+  font-family: 'Noto Sans';
   font-style: normal;
   font-display: swap;
-  font-weight: 500;
-  src: url(fonts/literata-latin-500-normal.woff2) format('woff2');
+  font-weight: 300;
+  src: url(fonts/noto-sans-latin-300-normal.woff2) format('woff2');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 @font-face {
-  font-family: 'Literata';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url(fonts/literata-greek-600-normal.woff2) format('woff2');
-  unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
-}
-@font-face {
-  font-family: 'Literata';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 600;
-  src: url(fonts/literata-latin-600-normal.woff2) format('woff2');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
-@font-face {
-  font-family: 'Commissioner';
+  font-family: 'Noto Sans';
   font-style: normal;
   font-display: swap;
   font-weight: 400;
-  src: url(fonts/commissioner-greek-400-normal.woff2) format('woff2');
+  src: url(fonts/noto-sans-greek-400-normal.woff2) format('woff2');
   unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
 }
 @font-face {
-  font-family: 'Commissioner';
+  font-family: 'Noto Sans';
   font-style: normal;
   font-display: swap;
   font-weight: 400;
-  src: url(fonts/commissioner-latin-400-normal.woff2) format('woff2');
+  src: url(fonts/noto-sans-latin-400-normal.woff2) format('woff2');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 @font-face {
-  font-family: 'Commissioner';
+  font-family: 'Noto Sans';
   font-style: normal;
   font-display: swap;
   font-weight: 500;
-  src: url(fonts/commissioner-greek-500-normal.woff2) format('woff2');
+  src: url(fonts/noto-sans-greek-500-normal.woff2) format('woff2');
   unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
 }
 @font-face {
-  font-family: 'Commissioner';
+  font-family: 'Noto Sans';
   font-style: normal;
   font-display: swap;
   font-weight: 500;
-  src: url(fonts/commissioner-latin-500-normal.woff2) format('woff2');
+  src: url(fonts/noto-sans-latin-500-normal.woff2) format('woff2');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 @font-face {
-  font-family: 'Commissioner';
+  font-family: 'Noto Sans';
   font-style: normal;
   font-display: swap;
   font-weight: 600;
-  src: url(fonts/commissioner-greek-600-normal.woff2) format('woff2');
+  src: url(fonts/noto-sans-greek-600-normal.woff2) format('woff2');
   unicode-range: U+0370-0377,U+037A-037F,U+0384-038A,U+038C,U+038E-03A1,U+03A3-03FF;
 }
 @font-face {
-  font-family: 'Commissioner';
+  font-family: 'Noto Sans';
   font-style: normal;
   font-display: swap;
   font-weight: 600;
-  src: url(fonts/commissioner-latin-600-normal.woff2) format('woff2');
+  src: url(fonts/noto-sans-latin-600-normal.woff2) format('woff2');
   unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
 }
 
@@ -90,8 +74,8 @@
   --muted: #5A5049;
   --eyebrow: #A0532D;
   --line: #D9CDBE;
-  --heading-font: 'Literata', Georgia, serif;
-  --body-font: 'Commissioner', system-ui, sans-serif;
+  --heading-font: 'Noto Sans', system-ui, sans-serif;
+  --body-font: 'Noto Sans', system-ui, sans-serif;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
@@ -233,3 +217,13 @@ p { margin: 0; }
 .credit { flex-basis: 100%; font-size: 12px; color: #6B6058; padding-top: 12px; border-top: 1px solid #EADFD2; }
 .credit a { color: inherit; }
 .credit a:hover { color: var(--accent); }
+
+/* Βάρη γραμματοσειράς: λεπτοί μεγάλοι τίτλοι, έντονα μόνο σε μικρά στοιχεία (όπως τα μεγάλα γραφεία) */
+.hero h1 { font-weight: 300; letter-spacing: -0.01em; }
+.section h2, .steps-section h2 { font-weight: 300; letter-spacing: -0.005em; }
+.brand-name { font-weight: 600; }
+.card h3, .step h3 { font-weight: 600; }
+.step-num { font-weight: 300; }
+.faq summary { font-weight: 500; }
+.thanks h3 { font-weight: 500; }
+.hero-lead { font-weight: 400; }
