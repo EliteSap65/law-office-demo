@@ -64,7 +64,7 @@ p { margin: 0; }
 
 /* Services */
 .section-title { margin-bottom: 40px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
 .card { background: #fff; border-radius: 20px; padding: 28px; display: flex; flex-direction: column; gap: 12px; box-shadow: 0 1px 2px rgba(43, 38, 34, 0.06); }
 .card-text { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .card h3 { font-size: 22px; }
