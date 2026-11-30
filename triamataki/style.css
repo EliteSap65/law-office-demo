@@ -259,3 +259,5 @@ p { margin: 0; }
 .footer a.policy { color: inherit; }
 .consent a { color: var(--accent); }
 .nav-simple .lang { white-space: nowrap; }
+
+.form-note { font-size: 14px; color: var(--muted); margin: 4px 0 12px; }
