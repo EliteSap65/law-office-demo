@@ -236,3 +236,7 @@ p { margin: 0; }
 /* Μενού: στον υπολογιστή ακουμπά στη δεξιά άκρη, ευθυγραμμισμένο με το πλαίσιο της εικόνας */
 .nav { margin-left: auto; }
 @media (min-width: 821px) { .header-actions { display: none; } }
+
+/* Λογότυπο στο πλαίσιο: περίπου 70% του ύψους, με αχνή σκιά προς τα δεξιά */
+.photo { overflow: visible; }
+.hero-logo { height: 76%; width: auto; max-width: 92%; filter: drop-shadow(10px 6px 8px rgba(43, 38, 34, 0.18)); }
