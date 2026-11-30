@@ -233,3 +233,6 @@ p { margin: 0; }
 @media (max-width: 820px) { .wrap.section { padding-left: 20px; padding-right: 20px; } }
 /* Το πλαίσιο της εικόνας ακουμπά στη δεξιά άκρη, όπως οι κάρτες από κάτω */
 .hero-photo { justify-content: flex-end; }
+/* Μενού: στον υπολογιστή ακουμπά στη δεξιά άκρη, ευθυγραμμισμένο με το πλαίσιο της εικόνας */
+.nav { margin-left: auto; }
+@media (min-width: 821px) { .header-actions { display: none; } }
