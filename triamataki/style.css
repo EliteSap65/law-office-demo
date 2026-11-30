@@ -146,3 +146,8 @@ p { margin: 0; }
 
 /* Λογότυπο */
 .logo { height: 44px; width: auto; display: block; }
+
+/* Υπογραφή κατασκευαστή */
+.credit { flex-basis: 100%; font-size: 12px; color: #6B6058; padding-top: 12px; border-top: 1px solid #EADFD2; }
+.credit a { color: inherit; }
+.credit a:hover { color: var(--accent); }
