@@ -218,3 +218,9 @@ if (card && again) {
   window.addEventListener('resize', setH);
   onScroll(); setH();
 })();
+
+// ===== Η φόρμα ξεκινά πάντα κενή (και μετά από ανανέωση ή «πίσω») =====
+(function () {
+  var clear = function () { document.querySelectorAll('form.form').forEach(function (f) { f.reset(); }); };
+  window.addEventListener('pageshow', function () { clear(); setTimeout(clear, 0); });
+})();
