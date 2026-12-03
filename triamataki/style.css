@@ -145,6 +145,7 @@ p { margin: 0; }
 .step-num { font-family: var(--heading-font); font-size: 40px; color: #F2C9A8; line-height: 1; }
 .step h3 { font-family: var(--body-font); font-size: 20px; }
 .step p { color: #E4ECE8; }
+.step p a { color: #F2C9A8; text-decoration: underline; text-underline-offset: 3px; }
 
 /* FAQ */
 .faq-wrap { max-width: 860px; }
