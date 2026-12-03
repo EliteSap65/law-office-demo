@@ -202,3 +202,19 @@ if (card && again) {
     });
   }, { threshold: [0, 0.9] }).observe(list);
 })();
+
+// ===== Επικεφαλίδα που μένει επάνω =====
+(function () {
+  var h = document.querySelector('.header');
+  if (!h) return;
+  var setH = function () { document.documentElement.style.setProperty('--hh', (h.offsetHeight - 10) + 'px'); };
+  var onScroll = function () {
+    // με «απόσταση ασφαλείας», για να μην τρεμοπαίζει γύρω από το όριο
+    var y = window.scrollY;
+    if (y > 90 && !h.classList.contains('scrolled')) h.classList.add('scrolled');
+    else if (y < 20 && h.classList.contains('scrolled')) h.classList.remove('scrolled');
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', setH);
+  onScroll(); setH();
+})();
