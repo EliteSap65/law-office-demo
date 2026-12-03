@@ -263,3 +263,6 @@ p { margin: 0; }
 .nav-simple .lang { white-space: nowrap; }
 
 .form-note { font-size: 14px; color: var(--muted); margin: 4px 0 12px; }
+
+/* Το κουμπί «Κλείστε ραντεβού» κατεβαίνει λίγο πιο κάτω, ώστε να φαίνεται όλη η λίστα επικοινωνίας */
+#epikoinonia, #contact { scroll-margin-top: -60px; }

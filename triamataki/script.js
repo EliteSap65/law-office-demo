@@ -196,9 +196,9 @@ if (card && again) {
     entries.forEach(function (e) {
       // ξεκινά μόνο όταν φαίνεται ΟΛΗ η λίστα, και μετά από μισό δευτερόλεπτο
       clearTimeout(list._t);
-      if (e.intersectionRatio >= 0.99) {
+      if (e.intersectionRatio >= 0.9) {
         list._t = setTimeout(function () { list.classList.remove('play'); void list.offsetWidth; list.classList.add('play'); }, 500);
       } else if (!e.isIntersecting) list.classList.remove('play');
     });
-  }, { threshold: [0, 0.99] }).observe(list);
+  }, { threshold: [0, 0.9] }).observe(list);
 })();
