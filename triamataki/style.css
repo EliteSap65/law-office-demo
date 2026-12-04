@@ -281,3 +281,6 @@ html { scroll-padding-top: var(--hh, 90px); }
   .header.scrolled .brand-sub { max-height: 0; opacity: 0; }
   .header.scrolled .logo { width: 34px; height: auto; }
 }
+
+/* Υπογραφή κατασκευής: μικρή, κάτω δεξιά */
+.credit { flex-basis: 100%; width: 100%; text-align: right; font-size: 10px; letter-spacing: .02em; color: #9A8E84; padding-top: 10px; }
