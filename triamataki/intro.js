@@ -1,4 +1,5 @@
-// Εισαγωγικό βίντεο (2,5") σε όλη την οθόνη. Στο τέλος το λογότυπο πηγαίνει απευθείας στη θέση του στο site.
+// Εισαγωγικό βίντεο (2,5") σε όλη την οθόνη. Στο τέλος σβήνουν τα γράμματα, το λογότυπο πηγαίνει στην κεφαλίδα (πάνω αριστερά)
+// και μόνο τότε εμφανίζεται το υπόλοιπο site. Το τέλος κρατά ~1".
 (function () {
   var me = document.currentScript, base = me.getAttribute('data-base') || '';
   var skipTxt = me.getAttribute('data-skip') || 'Παράλειψη';
@@ -12,7 +13,8 @@
                : { w: 1080, h: 1920, r: [0.31481, 0.30729, 0.37037, 0.21458] };
   var st = document.createElement('style');
   st.textContent =
-    '#intro{position:fixed;inset:0;z-index:10000;background:#F7F0E8;transition:opacity .7s ease}' +
+    '#intro{position:fixed;inset:0;z-index:10000;background:#F7F0E8;transition:opacity .25s ease}' +
+    '#intro video{transition:opacity .25s ease}#intro.clear video,#intro.clear #intro-skip{opacity:0}' +
     '#intro.out{opacity:0;pointer-events:none}' +
     '#intro video{width:100%;height:100%;object-fit:cover;display:block}' +
     '#intro-skip{position:absolute;right:20px;bottom:20px;font:500 14px "Noto Sans",system-ui,sans-serif;color:#5A5049;background:rgba(255,255,255,.65);border:1px solid #D9CDBE;border-radius:999px;padding:8px 16px;cursor:pointer}' +
@@ -21,8 +23,7 @@
     '.photo:before,.photo:after{transition:opacity 1.2s ease}' +
     'html.intro-on .hero-logo{visibility:hidden;animation:none!important}' +
     '#intro-fly{position:fixed;z-index:10001;pointer-events:none;transform-origin:0 0}' +
-    '#intro-fly img{position:absolute;inset:0;width:100%;height:100%}' +
-    '#intro-fly img+img{filter:drop-shadow(12px 8px 9px rgba(43,38,34,.32))}';
+    '#intro-fly img{position:absolute;inset:0;width:100%;height:100%}';
   document.head.appendChild(st);
   var o = document.createElement('div'); o.id = 'intro'; o.setAttribute('aria-hidden', 'true');
   var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
@@ -35,7 +36,7 @@
   function release() {
     root.classList.remove('intro-on');
     try { sessionStorage.setItem('introSeen', '1'); } catch (e) {}
-    setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 800);
+    setTimeout(function () { if (o.parentNode) o.parentNode.removeChild(o); }, 400);
   }
   function logoRectInVideo() {
     var s = Math.max(innerWidth / V.w, innerHeight / V.h);
@@ -44,27 +45,29 @@
   }
   function finish(withFly) {
     if (finished) return; finished = true;
-    var target = document.querySelector('.hero-logo');
-    if (target) {
-      var t = target.getBoundingClientRect();
-      if (t.bottom > innerHeight || t.top < 0) { var hl = document.querySelector('.brand .logo'); if (hl) t = hl.getBoundingClientRect(); }
-    }
-    if (!withFly || !target || !Element.prototype.animate) { o.classList.add('out'); release(); return; }
+    var hl = document.querySelector('.brand .logo');
+    if (!withFly || !hl || !Element.prototype.animate) { o.classList.add('out'); release(); return; }
+    var t = hl.getBoundingClientRect();
     var s = logoRectInVideo();
     var fly = document.createElement('div'); fly.id = 'intro-fly';
     fly.style.left = s.x + 'px'; fly.style.top = s.y + 'px'; fly.style.width = s.w + 'px'; fly.style.height = s.h + 'px';
     var g = new Image(); g.src = base + 'logo-green.svg'; var k = new Image(); k.src = base + 'logo-black.svg'; k.style.opacity = 0;
     fly.appendChild(g); fly.appendChild(k); document.body.appendChild(fly);
-    o.classList.add('out');
+    // 1) σβήνουν τα γράμματα του βίντεο (μένει μόνο το λογότυπο σε σκέτο φόντο): 0–0,25"
+    o.classList.add('clear');
+    // 2) το λογότυπο πηγαίνει πάνω αριστερά στην κεφαλίδα: 0,2–0,8"
     var dx = t.left - s.x, dy = t.top - s.y, sx = t.width / s.w, sy = t.height / s.h;
-    var D = 1100, ease = 'cubic-bezier(.45,0,.2,1)';
+    var D = 600, W = 200, ease = 'cubic-bezier(.45,0,.2,1)';
     var a = fly.animate([
       { transform: 'translate(0,0) scale(1)' },
       { transform: 'translate(' + dx + 'px,' + dy + 'px) scale(' + sx + ',' + sy + ')' }
-    ], { duration: D, easing: ease, fill: 'forwards' });
-    k.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D * 0.6, delay: D * 0.4, fill: 'forwards' });
-    // πρώτα εμφανίζεται το κανονικό λογότυπο (κάτω από το ιπτάμενο), και μόνο μετά από δύο καρέ φεύγει το ιπτάμενο: χωρίς κενό
-    a.onfinish = function () { release(); requestAnimationFrame(function () { requestAnimationFrame(function () { fly.parentNode && fly.parentNode.removeChild(fly); }); }); };
+    ], { duration: D, delay: W, easing: ease, fill: 'both' });
+    k.animate([{ opacity: 0 }, { opacity: 1 }], { duration: D * 0.6, delay: W + D * 0.4, fill: 'both' });
+    // 3) μόλις φτάσει, εμφανίζεται όλο το site: 0,8–1,05"
+    a.onfinish = function () {
+      o.classList.add('out'); release();
+      setTimeout(function () { fly.parentNode && fly.parentNode.removeChild(fly); }, 260);
+    };
   }
   v.addEventListener('ended', function () { finish(true); });
   v.addEventListener('error', function () { finish(false); }, true);
