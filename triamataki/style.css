@@ -309,8 +309,16 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 /* Αποθήκευση στις επαφές (vCard) + QR code */
 .vcard-box { margin-top: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
 .vcard-box { align-items: stretch; }
-.vcard-btn { width: 100%; }
+.vcard-row { display: flex; align-items: center; gap: 10px; }
+.vcard-btn { flex: 1; width: auto; }
+.info-btn { flex: none; width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1.5px solid #B9AC9E; background: transparent; color: #8A7E74; font: italic 600 14px/1 Georgia, "Times New Roman", serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
+.info-btn:hover, .info-btn[aria-expanded="true"] { border-color: var(--accent, #2F5D50); color: var(--accent, #2F5D50); }
+.info-d { margin-left: 4px; width: 22px; height: 22px; font-size: 12px; }
+.vcard-help { font-size: 12.5px; line-height: 1.5; color: #8A7E74; background: #FBF7F2; border: 1px solid #EADFD2; border-radius: 10px; padding: 10px 14px; max-width: 420px; }
+.vcard-help p { margin: 0 0 6px; } .vcard-help p:last-child { margin: 0; }
+.vcard-help strong { font-weight: 600; color: #7A6E64; }
 .vcard-qr { display: none; margin: 0; align-items: center; gap: 16px; }
 .vcard-qr img { width: 160px; height: 160px; background: #fff; border-radius: 10px; padding: 8px; box-shadow: 0 2px 10px rgba(43,38,34,.08); }
 .vcard-qr figcaption { font-size: 13px; color: var(--muted); max-width: 200px; line-height: 1.45; }
-@media (min-width: 821px) { .vcard-qr { display: flex; } .vcard-btn { display: none; } }
+@media (min-width: 821px) { .vcard-qr { display: flex; } .vcard-row { display: none; } }
+@media (max-width: 820px) { .info-d { display: none; } }

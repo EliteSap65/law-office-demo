@@ -230,3 +230,13 @@ if (card && again) {
   var clear = function () { document.querySelectorAll('form.form').forEach(function (f) { f.reset(); }); };
   window.addEventListener('pageshow', function () { clear(); setTimeout(clear, 0); });
 })();
+
+// ===== Πληροφορίες για αποθήκευση επαφής =====
+(function () {
+  var box = document.getElementById('vcard-help'); if (!box) return;
+  var btns = document.querySelectorAll('.info-btn');
+  var set = function (open) { box.hidden = !open; btns.forEach(function (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); }); };
+  btns.forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); set(box.hidden); }); });
+  document.addEventListener('click', function (e) { if (!box.hidden && !box.contains(e.target)) set(false); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+})();
