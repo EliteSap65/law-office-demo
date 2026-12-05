@@ -236,7 +236,13 @@ if (card && again) {
   var box = document.getElementById('vcard-help'); if (!box) return;
   var btns = document.querySelectorAll('.info-btn');
   var set = function (open) { box.hidden = !open; btns.forEach(function (b) { b.setAttribute('aria-expanded', open ? 'true' : 'false'); }); };
-  btns.forEach(function (b) { b.addEventListener('click', function (e) { e.stopPropagation(); set(box.hidden); }); });
+  var hover = window.matchMedia('(hover: hover) and (pointer: fine)').matches, t;
+  var show = function () { clearTimeout(t); set(true); }, hide = function () { clearTimeout(t); t = setTimeout(function () { set(false); }, 150); };
+  btns.forEach(function (b) {
+    if (hover) { b.addEventListener('mouseenter', show); b.addEventListener('mouseleave', hide); b.addEventListener('focus', show); b.addEventListener('blur', hide); }
+    b.addEventListener('click', function (e) { e.stopPropagation(); if (!hover) set(box.hidden); });
+  });
+  if (hover) { box.addEventListener('mouseenter', show); box.addEventListener('mouseleave', hide); }
   document.addEventListener('click', function (e) { if (!box.hidden && !box.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 })();
