@@ -1,3 +1,11 @@
+// Παλιοί σύνδεσμοι με # (όταν το site ήταν μία σελίδα) πηγαίνουν στη νέα σελίδα
+(function () {
+  var m = { '#sxetika': 'sxetika.html', '#tomeis': 'ypotheseis.html', '#erotiseis': 'erotiseis.html', '#epikoinonia': 'epikoinonia.html',
+            '#about': 'about.html', '#areas': 'practice-areas.html', '#faq': 'faq.html', '#contact': 'contact.html' };
+  var h = location.hash;
+  if (m[h] && !document.getElementById(h.slice(1))) location.replace(m[h]);
+})();
+
 // Μενού για κινητό
 var btn = document.querySelector('.menu-btn');
 var nav = document.querySelector('.nav');
@@ -92,7 +100,7 @@ if (card && again) {
   mark('.hero-text > *', null, 0.3);
   mark('.hero-photo', 'rv-zoom', 0);
   document.querySelector('.hero-photo') && document.querySelector('.hero-photo').style.setProperty('--d', '.9s');
-  mark('main h2, main .eyebrow', null, 0);
+  mark('main h2, main .section h1, main .eyebrow', null, 0);
   mark('.about-body > p', null, 0);
   mark('.chip', 'rv-zoom', 0.07);
   mark('.card', null, 0);
