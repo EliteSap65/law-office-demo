@@ -343,3 +343,6 @@ img[src*="logo"], #intro-fly img { -webkit-user-drag: none; user-select: none; -
 .lang:hover .flag.off { opacity: .8; }
 .nav-simple .lang { display: inline-flex !important; }
 @media (max-width: 820px) { .header.hdr-m .lang-mobile { justify-content: center; } .nav .lang { display: none; } }
+
+/* Λεπτή καφέ γραμμή στα όρια των χρωματιστών λωρίδων */
+.tinted, .steps-section { border-top: 1px solid var(--eyebrow); border-bottom: 1px solid var(--eyebrow); }
