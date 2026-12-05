@@ -246,3 +246,12 @@ if (card && again) {
   document.addEventListener('click', function (e) { if (!box.hidden && !box.contains(e.target)) set(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
 })();
+
+// ===== Λογότυπα: χωρίς δεξί κλικ / σύρσιμο για αποθήκευση =====
+(function () {
+  var isLogo = function (el) { return el && el.tagName === 'IMG' && /logo/i.test(el.getAttribute('src') || ''); };
+  ['contextmenu', 'dragstart'].forEach(function (ev) {
+    document.addEventListener(ev, function (e) { if (isLogo(e.target)) e.preventDefault(); }, true);
+  });
+  document.querySelectorAll('img[src*="logo"]').forEach(function (i) { i.setAttribute('draggable', 'false'); });
+})();

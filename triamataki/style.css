@@ -326,3 +326,5 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
   .vcard-box { position: relative; }
   .vcard-help { position: absolute; left: 0; top: calc(100% + 10px); z-index: 20; width: 420px; box-shadow: 0 8px 24px rgba(43,38,34,.12); }
 }
+/* Λογότυπα: χωρίς σύρσιμο / παρατεταμένο πάτημα για αποθήκευση */
+img[src*="logo"], #intro-fly img { -webkit-user-drag: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
