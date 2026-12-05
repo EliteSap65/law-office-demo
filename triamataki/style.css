@@ -286,6 +286,7 @@ html { scroll-padding-top: var(--hh, 90px); }
 }
 
 /* Υπογραφή κατασκευής: μικρή, κάτω δεξιά */
+.ip-note { flex-basis: 100%; width: 100%; font-size: 10px; line-height: 1.55; letter-spacing: .02em; color: #9A8E84; padding-top: 10px; }
 .credit { flex-basis: 100%; width: 100%; text-align: right; font-size: 10px; letter-spacing: .02em; color: #9A8E84; padding-top: 10px; }
 
 /* Κινητό: λογότυπο + όνομα + κουμπιά στην πρώτη γραμμή, η ιδιότητα από κάτω.
