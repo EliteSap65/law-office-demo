@@ -207,7 +207,11 @@ if (card && again) {
 (function () {
   var h = document.querySelector('.header');
   if (!h) return;
-  var setH = function () { document.documentElement.style.setProperty('--hh', (h.offsetHeight - 10) + 'px'); };
+  var setH = function () {
+    document.documentElement.style.setProperty('--hh', (h.offsetHeight - 10) + 'px');
+    // ύψος της κεφαλίδας όταν είναι ανοιχτή: τόσο κενό αφήνει η σελίδα από πάνω στο κινητό
+    if (!h.classList.contains('scrolled')) document.documentElement.style.setProperty('--hfix', h.offsetHeight + 'px');
+  };
   var onScroll = function () {
     // με «απόσταση ασφαλείας», για να μην τρεμοπαίζει γύρω από το όριο
     var y = window.scrollY;
@@ -217,6 +221,8 @@ if (card && again) {
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', setH);
   onScroll(); setH();
+  window.addEventListener('load', setH);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(setH);
 })();
 
 // ===== Η φόρμα ξεκινά πάντα κενή (και μετά από ανανέωση ή «πίσω») =====
