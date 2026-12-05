@@ -308,9 +308,9 @@ html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
 
 /* Αποθήκευση στις επαφές (vCard) + QR code */
 .vcard-box { margin-top: 24px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
-.vcard-box { align-items: stretch; }
-.vcard-row { display: flex; align-items: center; gap: 10px; }
-.vcard-btn { flex: 1; width: auto; }
+.vcard-box { align-items: flex-start; }
+.vcard-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.vcard-btn { flex: none; width: auto; white-space: nowrap; }
 .info-btn { flex: none; width: 26px; height: 26px; padding: 0; border-radius: 50%; border: 1.5px solid #B9AC9E; background: transparent; color: #8A7E74; font: italic 600 14px/1 Georgia, "Times New Roman", serif; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; vertical-align: middle; }
 .info-btn:hover, .info-btn[aria-expanded="true"] { border-color: var(--accent, #2F5D50); color: var(--accent, #2F5D50); }
 .info-d { margin-left: 4px; width: 22px; height: 22px; font-size: 12px; }
