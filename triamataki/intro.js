@@ -9,8 +9,8 @@
   root.classList.add('intro-on');
   var land = innerWidth > innerHeight;
   // θέση του λογότυπου μέσα στο καρέ του βίντεο (κλάσματα πλάτους/ύψους)
-  var V = land ? { w: 1920, h: 1080, r: [0.41927, 0.23426, 0.16146, 0.29537] }
-               : { w: 1080, h: 1920, r: [0.31481, 0.30729, 0.37037, 0.21458] };
+  var V = land ? { w: 1920, h: 1080, r: [0.41927, 0.35185, 0.16146, 0.29537] }
+               : { w: 1080, h: 1920, r: [0.31481, 0.39271, 0.37037, 0.21458] };
   var st = document.createElement('style');
   st.textContent =
     '#intro{position:fixed;inset:0;z-index:10000;background:#F7F0E8;transition:opacity .25s ease}' +
@@ -28,7 +28,7 @@
   var o = document.createElement('div'); o.id = 'intro'; o.setAttribute('aria-hidden', 'true');
   var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
   var p = base + 'intro-' + (land ? '16x9' : '9x16');
-  v.innerHTML = '<source src="' + p + '.webm?v=20261206e" type="video/webm"><source src="' + p + '.mp4?v=20261206e" type="video/mp4">';
+  v.innerHTML = '<source src="' + p + '.webm?v=20261206f" type="video/webm"><source src="' + p + '.mp4?v=20261206f" type="video/mp4">';
   var b = document.createElement('button'); b.type = 'button'; b.id = 'intro-skip'; b.textContent = skipTxt;
   o.appendChild(v); o.appendChild(b); document.body.insertBefore(o, document.body.firstChild);
 
