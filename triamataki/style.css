@@ -346,7 +346,7 @@ img[src*="logo"], #intro-fly img { -webkit-user-drag: none; user-select: none; -
 
 /* Ομαλό πέρασμα (blend: 10px στο πράσινο, 12px στις μπεζ) στα όρια των χρωματιστών λωρίδων */
 .tinted { background: linear-gradient(to bottom, var(--ground) 0, var(--sand) 12px, var(--sand) calc(100% - 12px), var(--ground) 100%); }
-.steps-section { background: linear-gradient(to bottom, var(--ground) 0, var(--accent) 10px, var(--accent) calc(100% - 10px), var(--ground) 100%); }
+.steps-section { background: linear-gradient(to bottom, rgb(251,247,242) 0.0px, rgb(251,247,242) 8.8px, rgb(248,244,239) 17.5px, rgb(240,239,233) 26.2px, rgb(229,230,224) 35.0px, rgb(212,218,211) 43.8px, rgb(192,202,194) 52.5px, rgb(170,185,176) 61.2px, rgb(146,167,157) 70.0px, rgb(123,149,138) 78.8px, rgb(102,133,121) 87.5px, rgb(83,119,107) 96.2px, rgb(68,108,95) 105.0px, rgb(57,100,87) 113.8px, rgb(50,95,82) 122.5px, rgb(47,93,80) 131.2px, rgb(47,93,80) 140.0px, rgb(47,93,80) calc(100% - 140.0px), rgb(47,93,80) calc(100% - 131.2px), rgb(50,95,82) calc(100% - 122.5px), rgb(57,100,87) calc(100% - 113.8px), rgb(68,108,95) calc(100% - 105.0px), rgb(83,119,107) calc(100% - 96.2px), rgb(102,133,121) calc(100% - 87.5px), rgb(123,149,138) calc(100% - 78.8px), rgb(146,167,157) calc(100% - 70.0px), rgb(170,185,176) calc(100% - 61.2px), rgb(192,202,194) calc(100% - 52.5px), rgb(212,218,211) calc(100% - 43.8px), rgb(229,230,224) calc(100% - 35.0px), rgb(240,239,233) calc(100% - 26.2px), rgb(248,244,239) calc(100% - 17.5px), rgb(251,247,242) calc(100% - 8.8px), rgb(251,247,242) calc(100% - 0.0px)); }
 
 /* Σελίδες: ο κύριος τίτλος κάθε σελίδας (h1) έχει την εμφάνιση των τίτλων ενοτήτων */
 .section h1 { font-size: clamp(28px, 3.6vw, 42px); font-weight: 300; letter-spacing: -0.005em; }
@@ -361,3 +361,4 @@ img[src*="logo"], #intro-fly img { -webkit-user-drag: none; user-select: none; -
 .lang .lang-code { margin-left: -3px; }
 .lang .lang-code.off { opacity: .45; }
 .lang:hover .lang-code.off { opacity: .8; }
+.steps-section { padding-top: 170px; padding-bottom: 170px; }
