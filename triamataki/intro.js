@@ -28,7 +28,7 @@
   var o = document.createElement('div'); o.id = 'intro'; o.setAttribute('aria-hidden', 'true');
   var v = document.createElement('video'); v.muted = true; v.playsInline = true; v.setAttribute('playsinline', ''); v.preload = 'auto';
   var p = base + 'intro-' + (land ? '16x9' : '9x16');
-  v.innerHTML = '<source src="' + p + '.webm?v=20261205r" type="video/webm"><source src="' + p + '.mp4?v=20261205r" type="video/mp4">';
+  v.innerHTML = '<source src="' + p + '.webm?v=20261206e" type="video/webm"><source src="' + p + '.mp4?v=20261206e" type="video/mp4">';
   var b = document.createElement('button'); b.type = 'button'; b.id = 'intro-skip'; b.textContent = skipTxt;
   o.appendChild(v); o.appendChild(b); document.body.insertBefore(o, document.body.firstChild);
 
